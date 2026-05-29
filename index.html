@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>آرژانتین | قهرمانان جام جهانی</title>
+  <!-- Lalezar Font + Fallback -->
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lalezar', cursive, system-ui, Tahoma, sans-serif;
+      background: radial-gradient(circle at 20% 30%, #0a0f2a, #010101);
+      color: #f0f3fa;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1f2c;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f5c542;
+      border-radius: 10px;
+    }
+
+    /* container with max-width */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* gradient animated header */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, rgba(6, 11, 40, 0.8), rgba(2, 23, 46, 0.9));
+      border-radius: 70px 70px 70px 30px;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,215,0,0.3);
+      animation: fadeSlideUp 0.9s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #FFDF85, #F9B81B, #4CB8FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      color: #e0eaff;
+    }
+
+    /* card style with gradient and glassmorphism */
+    .card {
+      background: rgba(15, 25, 45, 0.65);
+      backdrop-filter: blur(10px);
+      border-radius: 48px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(255, 200, 100, 0.4);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease, box-shadow 0.3s;
+      animation: cardGlow 1s ease-out;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 40px -15px rgba(0,0,0,0.6);
+      border-color: rgba(255, 180, 50, 0.7);
+    }
+
+    /* título sección */
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-right: 5px solid #F9C23C;
+      padding-right: 18px;
+      letter-spacing: 1px;
+    }
+
+    .section-title i {
+      font-size: 2rem;
+      color: #ffcd6b;
+    }
+
+    /* grid statistics */
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: space-between;
+      margin-top: 0.8rem;
+    }
+
+    .stat-item {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.2rem;
+      font-weight: 400;
+      backdrop-filter: blur(4px);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #F9D56E;
+      margin-left: 6px;
+    }
+
+    /* button style */
+    .section-btn {
+      background: linear-gradient(95deg, #1f2b3f, #0f172a);
+      border: none;
+      padding: 10px 24px;
+      font-family: 'Lalezar', cursive;
+      font-size: 1.2rem;
+      border-radius: 60px;
+      color: #FFE6B3;
+      margin-top: 1.2rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 5px 0 #00000040;
+      border: 1px solid rgba(255, 206, 106, 0.6);
+    }
+
+    .section-btn i {
+      font-size: 1.2rem;
+    }
+
+    .section-btn:hover {
+      background: linear-gradient(95deg, #2a3b55, #121d32);
+      transform: scale(1.02);
+      color: white;
+      border-color: #ffcd6b;
+      box-shadow: 0 7px 12px rgba(0,0,0,0.3);
+    }
+
+    /* player cards */
+    .stars-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .star-card {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-right: 3px solid gold;
+    }
+
+    .star-card i {
+      font-size: 1.5rem;
+      color: #f5b642;
+    }
+
+    /* record & worst defeat */
+    .defeat-highlight {
+      background: rgba(140, 30, 30, 0.6);
+      border-radius: 40px;
+      padding: 0.7rem 1.5rem;
+      display: inline-block;
+      border: 1px solid #ff9570;
+    }
+
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .recent-table {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .year-chip {
+      background: #11182c;
+      border-radius: 60px;
+      padding: 0.4rem 1rem;
+      font-size: 1rem;
+      box-shadow: inset 0 0 4px #ffd96633;
+    }
+
+    .gold {
+      background: linear-gradient(145deg, #d4af37, #b8860b);
+      color: #0a0a1a;
+      font-weight: bold;
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardGlow {
+      0% {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+
+    button {
+      background: none;
+      border: none;
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .card {
+        padding: 1rem 1.2rem;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+      .stat-number {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- هدر اصلی با پرچم و عنوان -->
+  <div class="hero">
+    <h1><i class="fas fa-futbol"></i> 🇦🇷 آرژانتین <i class="fas fa-trophy"></i></h1>
+    <p>افتخار آلبای سلسته | قهرمان جهان ۱۹۷۸ · ۱۹۸۶ · ۲۰۲۲</p>
+    <div style="margin-top: 12px;">
+      <span class="stat-item" style="background:rgba(0,0,0,0.5);"><i class="fas fa-star-of-life"></i> ۳ ستاره جهانی</span>
+    </div>
+  </div>
+
+  <!-- بخش ۱: اطلاعات کلی -->
+  <div class="card" id="general-card">
+    <div class="section-title">
+      <i class="fas fa-chart-simple"></i>
+      <span>📋 اطلاعات کلی | آمار کامل تاریخ جام جهانی</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item"><i class="fas fa-calendar-alt"></i> حضور: <span class="stat-number">۱۸</span> بار</div>
+      <div class="stat-item"><i class="fas fa-trophy"></i> قهرمانی: <span class="stat-number">۳</span> (۱۹۷۸, ۱۹۸۶, ۲۰۲۲)</div>
+      <div class="stat-item"><i class="fas fa-gamepad"></i> بازی‌ها: <span class="stat-number">۸۸</span></div>
+      <div class="stat-item"><i class="fas fa-check-circle"></i> برد: <span class="stat-number">۴۷</span></div>
+      <div class="stat-item"><i class="fas fa-handshake"></i> مساوی: <span class="stat-number">۱۷</span></div>
+      <div class="stat-item"><i class="fas fa-times-circle"></i> باخت: <span class="stat-number">۲۴</span></div>
+      <div class="stat-item"><i class="fas fa-futbol"></i> گل زده: <span class="stat-number">۱۵۲</span></div>
+      <div class="stat-item"><i class="fas fa-shield-alt"></i> گل خورده: <span class="stat-number">۱۰۱</span></div>
+    </div>
+    <div class="flex-between" style="margin-top: 1rem;">
+      <span><i class="fas fa-crown"></i> بهترین نسل‌ها: نسل طلایی ۱۹۸۶ و ۲۰۲۲ ⭐</span>
+      <button class="section-btn" id="btnGeneral"><i class="fas fa-info-circle"></i> نمایش افتخارات کامل</button>
+    </div>
+  </div>
+
+  <!-- بخش ۲: ستاره‌ها -->
+  <div class="card" id="stars-card">
+    <div class="section-title">
+      <i class="fas fa-user-astronaut"></i>
+      <span>🔝 ستاره‌های اسطوره‌ای</span>
+    </div>
+    <div class="stars-container">
+      <div class="star-card"><i class="fab fa-superpowers"></i> لیونل مسی (GOAT)</div>
+      <div class="star-card"><i class="fas fa-magic"></i> دیگو مارادونا</div>
+      <div class="star-card"><i class="fas fa-bolt"></i> گابریل باتیستوتا</div>
+      <div class="star-card"><i class="fas fa-glove"></i> امیلیانو مارتینز (دست‌های طلایی)</div>
+    </div>
+    <button class="section-btn" id="btnStars"><i class="fas fa-star"></i> درباره اسطوره‌ها</button>
+  </div>
+
+  <!-- بخش ۳: آمار آرژانتین 2022 قهرمانی -->
+  <div class="card" id="2022-card">
+    <div class="section-title">
+      <i class="fas fa-medal"></i>
+      <span>📊 آرژانتین ۲۰۲۲ - حماسه قطر</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item"><i class="fas fa-stopwatch"></i> بازی: <span class="stat-number">۷</span></div>
+      <div class="stat-item"><i class="fas fa-check"></i> برد: <span class="stat-number">۶</span></div>
+      <div class="stat-item"><i class="fas fa-skull-crossbones"></i> باخت: <span class="stat-number">۱</span> (عربستان)</div>
+      <div class="stat-item"><i class="fas fa-ball-pile"></i> گل زده: <span class="stat-number">۱۵</span></div>
+    </div>
+    <p style="margin: 10px 0 0 10px;"><i class="fas fa-trophy" style="color:#ffc107;"></i> <strong>قهرمانی با شکست فرانسه در فینال تاریخی (پنالتی‌های حماسی)</strong></p>
+    <button class="section-btn" id="btn2022"><i class="fas fa-play-circle"></i> تماشای خلاصه افسانه‌ای</button>
+  </div>
+
+  <!-- بخش ۴: رکوردهای جذاب + سنگین‌ترین شکست -->
+  <div class="card" id="records-card">
+    <div class="section-title">
+      <i class="fas fa-chart-line"></i>
+      <span>🇦🇷 رکوردهای جذاب و حقایق</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <div><i class="fas fa-trophy"></i> ✅ یکی از پرافتخارترین تیم‌های تاریخ جام جهانی (۳ قهرمانی)</div>
+      <div><i class="fas fa-flag-checkered"></i> ✅ حضور در <strong class="stat-number">۶ فینال</strong> جام جهانی (۱۹۳۰, ۱۹۷۸, ۱۹۸۶, ۱۹۹۰, ۲۰۱۴, ۲۰۲۲)</div>
+      <div><i class="fas fa-fist-raised"></i> ✅ تیمی همیشه مدعی در نسل‌های مختلف | ترکیب ستاره + تکنیک + جنگندگی</div>
+      <div class="defeat-highlight"><i class="fas fa-skull"></i> ❌ سنگین‌ترین شکست: <strong>آرژانتین ۱-۶ چکسلواکی</strong> (جام جهانی ۱۹۵۸)</div>
+    </div>
+    <button class="section-btn" id="btnRecords"><i class="fas fa-history"></i> رکوردهای بیشتر</button>
+  </div>
+
+  <!-- بخش ۵: عملکرد در ۵ جام اخیر -->
+  <div class="card" id="recent-card">
+    <div class="section-title">
+      <i class="fas fa-chart-simple"></i>
+      <span>📊 عملکرد تیم ملی در ۵ جام اخیر</span>
+    </div>
+    <div class="recent-table">
+      <div class="year-chip"><i class="far fa-futbol"></i> ۲۰۰۶ | حذف در یک‌چهارم نهایی ❌</div>
+      <div class="year-chip"><i class="fas fa-medal"></i> ۲۰۱۴ | <strong>نایب قهرمان</strong> 🥈</div>
+      <div class="year-chip"><i class="fas fa-ban"></i> ۲۰۱۸ | حذف در یک‌هشتم ❌</div>
+      <div class="year-chip"><i class="fas fa-exclamation-triangle"></i> ۲۰۲۲ | شروع با شکست مقابل عربستان 🇸🇦✖️</div>
+      <div class="year-chip gold"><i class="fas fa-crown"></i> ۲۰۲۲ | <strong>قهرمان جهان 🥇🏆</strong></div>
+    </div>
+    <p style="margin-top: 12px;"><i class="fas fa-arrow-trend-up"></i> از ناامیدی اولیه تا اوج افتخار: درس بزرگ تیم اسکالونی</p>
+    <button class="section-btn" id="btnRecent"><i class="fas fa-timeline"></i> جزئیات نتایج</button>
+  </div>
+
+  <!-- بخش ویژه: نسل طلایی دکمه ادغام شده -->
+  <div class="card" style="background: linear-gradient(125deg, #16223b, #020617);">
+    <div class="section-title">
+      <i class="fas fa-gem"></i>
+      <span>⭐ طلایی‌ترین ترکیب تاریخ؟</span>
+    </div>
+    <p>نسل ۱۹۸۶ به رهبری مارادونا + نسل ۲۰۲۲ تحت هدایت مسی: هر دو جاودانه. بهترین نسل‌های آرژانتین با روحیه ای بی‌نظیر.</p>
+    <button class="section-btn" id="btnGolden"><i class="fas fa-champagne-glasses"></i> جشن قهرمانی ها</button>
+  </div>
+
+  <footer>
+    <i class="fas fa-futbol"></i> تهیه و تنظیم توسط 4TOON
+  </footer>
+</div>
+
+<!-- جاوااسکریپت دکمه‌ها با انیمیشن و هشدارهای جذاب و گرادینت -->
+<script>
+  // همه دکمه‌های بخش‌ها رو تعریف می کنیم
+  const btnGeneral = document.getElementById('btnGeneral');
+  const btnStars = document.getElementById('btnStars');
+  const btn2022 = document.getElementById('btn2022');
+  const btnRecords = document.getElementById('btnRecords');
+  const btnRecent = document.getElementById('btnRecent');
+  const btnGolden = document.getElementById('btnGolden');
+
+  // تابع کمکی برای نمایش پیام های زیبا با آیکون و استایل toast ساده ولی کاربردی
+  function showMessage(title, message, icon = '⚽') {
+    // ایجاد یک المان موقت برای نوتیفیکیشن جذاب و انیمیشن دار
+    const toast = document.createElement('div');
+    toast.style.position = 'fixed';
+    toast.style.bottom = '25px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.backgroundColor = '#1E293B';
+    toast.style.backdropFilter = 'blur(16px)';
+    toast.style.border = '1px solid #F9C23C';
+    toast.style.borderRadius = '60px';
+    toast.style.padding = '12px 28px';
+    toast.style.fontFamily = 'Lalezar, cursive';
+    toast.style.fontSize = '1.2rem';
+    toast.style.color = '#FFE6B3';
+    toast.style.boxShadow = '0 15px 35px rgba(0,0,0,0.5)';
+    toast.style.zIndex = '9999';
+    toast.style.display = 'flex';
+    toast.style.alignItems = 'center';
+    toast.style.gap = '12px';
+    toast.style.direction = 'rtl';
+    toast.innerHTML = `<i class="fas ${icon === '⚽' ? 'fa-futbol' : 'fa-info-circle'}" style="color:#F9D56E;"></i> <strong>${title}</strong> — ${message}`;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 0.4s';
+      setTimeout(() => toast.remove(), 500);
+    }, 2800);
+  }
+
+  // دکمه اطلاعات کلی
+  btnGeneral.addEventListener('click', () => {
+    showMessage('📋 افتخارات جام جهانی', '۱۸ حضور · ۳ قهرمانی · ۴۷ برد · ۱۵۲ گل زده · ۶ فینال تاریخی', '🏆');
+    // همچنین انیمیشن مخصوص کارت
+    const card = document.getElementById('general-card');
+    card.style.transform = 'scale(1.01)';
+    setTimeout(() => { card.style.transform = ''; }, 200);
+  });
+
+  // دکمه ستاره ها
+  btnStars.addEventListener('click', () => {
+    showMessage('🔟 اسطوره های آرژانتین', 'مسی (کاپیتان افسانه), مارادونا (دست خدا), باتیستوتا (گلزن ترسناک), مارتینز (دست‌های قهرمانی)', '⭐');
+    const starSection = document.getElementById('stars-card');
+    starSection.style.background = 'radial-gradient(circle at 30% 20%, #2f2a4a, #0f0f1f)';
+    setTimeout(() => { starSection.style.background = ''; }, 400);
+  });
+
+  // دکمه 2022
+  btn2022.addEventListener('click', () => {
+    showMessage('🇦🇷 قهرمانی ۲۰۲۲ قطر', 'شروع با شکست برابر عربستان، سپس قهرمانی با درخشش مسی و دی ماریا و پنالتی‌های مارتینز مقابل فرانسه (۳-۳ وقت اضافه و ۴-۲ پنالتی)', '🥇');
+    const twCard = document.getElementById('2022-card');
+    twCard.style.border = '3px solid #ffc857';
+    setTimeout(() => { twCard.style.border = ''; }, 500);
+  });
+
+  // دکمه رکوردها و سنگین‌ترین شکست
+  btnRecords.addEventListener('click', () => {
+    showMessage('📖 رکوردهای خاص', 'حضور در ۶ فینال (رکورد آمریکای جنوبی) · پرگل‌ترین برد ۶-۰ مقابل پرو · سنگین‌ترین شکست ۱-۶ برابر چکسلواکی ۱۹۵۸', '📊');
+    const recCard = document.getElementById('records-card');
+    recCard.style.background = 'linear-gradient(145deg, #28223b, #0c0b1a)';
+    setTimeout(() => recCard.style.background = '', 400);
+  });
+
+  // دکمه عملکرد ۵ جام اخیر
+  btnRecent.addEventListener('click', () => {
+    showMessage('📅 عملکرد ۲۰۰۶ تا ۲۰۲۲', '۲۰۰۶: یک‌چهارم · ۲۰۱۴: نایب‌قهرمان · ۲۰۱۸: یک‌هشتم · ۲۰۲۲: قهرمان جهان بعد از شکست با عربستان!', '🔥');
+    const recentBox = document.getElementById('recent-card');
+    recentBox.style.boxShadow = '0 0 0 2px #ffd966, 0 12px 28px black';
+    setTimeout(() => recentBox.style.boxShadow = '', 600);
+  });
+
+  // دکمه نسل طلایی
+  btnGolden.addEventListener('click', () => {
+    showMessage('✨ نسل طلایی ۱۹۸۶ و ۲۰۲۲ ✨', 'مارادونا · مسی · دو نسل جاودانه که آرژانتین را به اوج رساندند. ۳ ستاره بر سینه!', '🏅');
+    const goldenParent = btnGolden.closest('.card');
+    goldenParent.style.background = 'radial-gradient(ellipse at 30% 40%, #D4AF37, #1F1A2E)';
+    setTimeout(() => goldenParent.style.background = '', 700);
+  });
+
+  // یک انیمیشن ورودی اضافه: با اسکرول کارت ها کمی شناور
+  const cards = document.querySelectorAll('.card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0px)';
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.4s ease';
+    observer.observe(card);
+  });
+  // بلافاصله نمایش برای موارد قابل مشاهده
+  setTimeout(() => {
+    cards.forEach(c => {
+      if(c.getBoundingClientRect().top < window.innerHeight - 100){
+        c.style.opacity = '1';
+        c.style.transform = 'translateY(0px)';
+      }
+    });
+  }, 200);
+</script>
+</body>
+</html>
